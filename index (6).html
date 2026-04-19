@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HF Fragrance | Haute Parfumerie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --dark: #050505; }
+        body { background-color: var(--dark); color: white; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3, .brand-font { font-family: 'Cinzel', serif; }
+        .gold-text { color: var(--gold); }
+        .gold-bg { background-color: var(--gold); }
+        .gold-border { border: 1px solid var(--gold); }
+        .hidden-section { display: none; }
+        
+        /* Navigation & Logo */
+        .nav-logo { height: 50px; width: auto; object-fit: contain; cursor: pointer; transition: opacity 0.3s; }
+        .nav-logo:hover { opacity: 0.8; }
+
+        .perfume-card { border: 1px solid #1a1a1a; transition: all 0.4s ease; cursor: pointer; background: #080808; }
+        .perfume-card:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: 0 10px 40px rgba(212, 175, 55, 0.15); }
+
+        .premium-input {
+            background: rgba(255,255,255,0.03); border: 1px solid #222;
+            color: white; padding: 15px; width: 100%; margin-bottom: 5px;
+            transition: all 0.3s; border-radius: 2px; font-size: 13px;
+        }
+        .premium-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.07); outline: none; }
+        
+        .size-option {
+            border: 1px solid #333; padding: 12px 20px; cursor: pointer;
+            transition: all 0.3s; text-transform: uppercase; font-size: 10px;
+            letter-spacing: 2px; flex: 1; text-align: center;
+        }
+        .size-option.active { border-color: var(--gold); color: var(--gold); background: rgba(212, 175, 55, 0.05); }
+
+        .qty-controls { display: flex; align-items: center; border: 1px solid var(--gold); background: #000; }
+        .qty-btn {
+            width: 35px; height: 35px; display: flex; justify-content: center; 
+            align-items: center; transition: all 0.2s; font-size: 18px; color: var(--gold);
+        }
+        .qty-btn:hover { background: var(--gold); color: black; }
+        
+        .delete-btn {
+            color: #666; transition: all 0.3s; cursor: pointer; font-size: 10px;
+            letter-spacing: 1px; margin-top: 10px; display: inline-block;
+        }
+        .delete-btn:hover { color: #ff4d4d; text-decoration: underline; }
+
+        .cart-badge {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--gold); color: black;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .story-paragraph {
+            line-height: 1.8; color: #a1a1aa; text-align: justify;
+            font-size: 0.9rem; border-left: 1px solid var(--gold); padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="border-b border-zinc-900 p-4 sticky top-0 bg-black/95 backdrop-blur-md z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="https://i.postimg.cc/Gm6jXxcQ/file-00000000e5dc71f587c39d34db47b339.png" 
+                 alt="HF Logo" class="nav-logo" onclick="showSection('home')">
+                 
+            <div class="space-x-8 uppercase text-[10px] tracking-[0.3em]">
+                <a href="#" onclick="showSection('homme')" class="hover:text-amber-500 transition text-zinc-300">Homme</a>
+                <a href="#" onclick="showSection('femme')" class="hover:text-amber-500 transition text-zinc-300">Femme</a>
+                <a href="#" onclick="showSection('panier')" class="gold-text font-bold border-b border-amber-600 pb-1">Panier (<span id="cart-count-nav">0</span>)</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-badge" onclick="showSection('panier')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span id="cart-count-float" class="absolute -top-1 -right-1 bg-white text-black text-[10px] font-bold px-2 py-1 rounded-full border">0</span>
+    </div>
+
+    <main class="container mx-auto px-4 py-10">
+        
+        <header id="home" class="py-32 text-center">
+            <h1 class="text-6xl md:text-9xl mb-8 opacity-95 brand-font">HF <span class="gold-text">Fragrance</span></h1>
+            <p class="text-zinc-500 tracking-[0.5em] uppercase text-[10px] mb-20 font-light italic">L'excellence olfactive par Hamid Eddine Ghzaiel</p>
+            <div class="flex flex-col md:flex-row justify-center gap-8">
+                <button onclick="showSection('homme')" class="px-16 py-5 border gold-border gold-text hover:bg-amber-600 hover:text-black transition-all uppercase tracking-[0.2em] text-xs">LUI</button>
+                <button onclick="showSection('femme')" class="px-16 py-5 border gold-border gold-text hover:bg-amber-600 hover:text-black transition-all uppercase tracking-[0.2em] text-xs">ELLE</button>
+            </div>
+        </header>
+
+        <section id="section-homme" class="hidden-section"><h2 class="text-4xl text-center mb-20 gold-text brand-font tracking-[0.3em] uppercase">Collection Homme</h2><div class="grid grid-cols-1 md:grid-cols-3 gap-12" id="grid-homme"></div></section>
+        <section id="section-femme" class="hidden-section"><h2 class="text-4xl text-center mb-20 gold-text brand-font tracking-[0.3em] uppercase">Collection Femme</h2><div class="grid grid-cols-1 md:grid-cols-3 gap-12" id="grid-femme"></div></section>
+
+        <section id="section-detail" class="hidden-section max-w-6xl mx-auto py-10">
+            <button onclick="goBack()" class="mb-12 text-zinc-500 hover:text-amber-500 flex items-center gap-3 uppercase text-[10px] tracking-widest transition">← Retour aux créations</button>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+                <div class="bg-zinc-900 p-2"><img id="detail-img" src="" class="w-full h-[650px] object-cover shadow-2xl"></div>
+                <div class="flex flex-col justify-center">
+                    <h2 id="detail-title" class="text-5xl gold-text brand-font mb-4 tracking-tighter"></h2>
+                    <div id="detail-story" class="story-paragraph mb-8"></div>
+                    <div class="border-y border-zinc-900 py-8 mb-8 space-y-4">
+                        <h4 class="text-[10px] tracking-[0.4em] uppercase text-zinc-500 mb-2">Pyramide Olfactive</h4>
+                        <p class="text-sm"><span class="gold-text uppercase text-[9px] tracking-widest mr-3">Tête :</span> <span id="note-tete" class="text-zinc-200"></span></p>
+                        <p class="text-sm"><span class="gold-text uppercase text-[9px] tracking-widest mr-3">Cœur :</span> <span id="note-coeur" class="text-zinc-200"></span></p>
+                        <p class="text-sm"><span class="gold-text uppercase text-[9px] tracking-widest mr-3">Fond :</span> <span id="note-fond" class="text-zinc-200"></span></p>
+                    </div>
+                    <div class="mb-8"><div class="flex gap-4"><div id="btn-50ml" class="size-option active" onclick="selectSize(50)">50 ML</div><div id="btn-100ml" class="size-option" onclick="selectSize(100)">100 ML</div></div></div>
+                    <div class="flex items-baseline gap-4 mb-8"><span id="detail-price" class="text-5xl font-light">50</span><span class="text-xl gold-text">DT</span></div>
+                    <button id="add-to-cart-detail" class="gold-bg text-black font-black py-6 uppercase tracking-[0.4em] text-[10px] hover:bg-white transition-all shadow-2xl">Ajouter au Panier</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-panier" class="hidden-section">
+            <div class="max-w-7xl mx-auto mb-10"><button onclick="goBack()" class="text-zinc-500 hover:text-amber-500 flex items-center gap-3 uppercase text-[10px] tracking-widest transition">← Continuer mes achats</button></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 max-w-7xl mx-auto">
+                <div>
+                    <h2 class="text-3xl mb-12 gold-text brand-font tracking-widest uppercase">Votre Sélection</h2>
+                    <div id="cart-items-list" class="space-y-10"></div>
+                    <div id="empty-cart-msg" class="text-center py-20 text-zinc-700 italic tracking-widest uppercase text-xs">Le panier est vide.</div>
+                    <div class="mt-12 border-t border-zinc-900 pt-10 space-y-4">
+                        <div class="flex justify-between text-zinc-500 uppercase text-[10px] tracking-widest"><span>Sous-total</span><span id="subtotal">0 DT</span></div>
+                        <div class="flex justify-between text-zinc-500 uppercase text-[10px] tracking-widest"><span>Frais de livraison</span><span>8 DT</span></div>
+                        <div class="flex justify-between text-4xl brand-font pt-6"><span>Total</span><span id="final-total" class="gold-text">0 DT</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-950 p-8 md:p-12 border border-zinc-900 shadow-2xl">
+                    <form action="https://formspree.io/f/xjgjrdbz" method="POST" class="space-y-6">
+                        <input type="hidden" name="Commande" id="form-cart-details">
+                        <input type="hidden" name="Total_Final" id="form-total-price">
+                        
+                        <h3 class="text-amber-500 uppercase text-[10px] tracking-[0.3em] font-bold border-b border-zinc-800 pb-4 mb-4">Informations Client</h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="block text-[9px] uppercase tracking-widest text-zinc-500 mb-1">Nom Complet</label><input type="text" name="Nom" placeholder="Ex: Hamid Ghzaiel" class="premium-input" required></div>
+                            <div><label class="block text-[9px] uppercase tracking-widest text-zinc-500 mb-1">Email</label><input type="email" name="Email" placeholder="hamid@email.com" class="premium-input" required></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="block text-[9px] uppercase tracking-widest text-zinc-500 mb-1">Téléphone</label><input type="tel" name="Telephone" placeholder="Ex: 20 000 000" class="premium-input" required></div>
+                            <div><label class="block text-[9px] uppercase tracking-widest text-zinc-500 mb-1">Code Postal</label><input type="text" name="Code_Postal" placeholder="Ex: 4170" class="premium-input" required></div>
+                        </div>
+
+                        <div><label class="block text-[9px] uppercase tracking-widest text-zinc-500 mb-1">Adresse de livraison</label><input type="text" name="Adresse" placeholder="Ville, Rue, Appartement..." class="premium-input" required></div>
+                        <div><label class="block text-[9px] uppercase tracking-widest text-zinc-500 mb-1">Note (Optionnel)</label><textarea name="Note" placeholder="Précision sur la livraison..." class="premium-input h-24" rows="3"></textarea></div>
+
+                        <button type="submit" id="order-btn" class="w-full gold-bg text-black font-black py-6 uppercase tracking-[0.4em] text-[10px] mt-4 hover:bg-white transition-all disabled:opacity-20" disabled>Confirmer la commande</button>
+                        <p class="text-center text-[8px] text-zinc-600 uppercase tracking-widest">Paiement à la livraison uniquement</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const perfumes = [
+            { id: 1, genre: 'homme', nom: "Bois d'Orient & Épices", image: "https://i.postimg.cc/8P6hYVx7/d34f0386-90a6-494b-8b46-a81629e94346-(1).jpg", histoire: "Magistrale et mystérieuse. Une fraîcheur vibrante de pamplemousse plongeant dans un cœur de Rose de Damas et Poivre Noir, portée par un sillage de Santal et Musc Blanc.", tete: "Pamplemousse, Encens", coeur: "Rose de Damas, Poivre Noir", fond: "Santal, Musc Blanc, Cèdre" },
+            { id: 2, genre: 'femme', nom: "Hiver Intense", image: "https://i.postimg.cc/7hCgwv6S/2816b8dc-a632-4d7c-bb4d-2ae1615273b9-(1).jpg", histoire: "Ode à la chaleur et au réconfort. Un manteau de velours olfactif où la cardamome et la fleur d'oranger s'épanouissent sur un fond de vanille bourbon et d'ambre précieux.", tete: "Bergamote, Cardamome", coeur: "Fleur d'Orange, Cannelle", fond: "Ambre, Vanille, Patchouli" },
+            { id: 3, genre: 'femme', nom: "Éclat d'Ambre Gris", image: "https://i.postimg.cc/25mFvXcb/6b161415-8210-43b9-b8d6-c052028812dc-(1).jpg", histoire: "Puissance de l'océan et embruns salés. Un mariage piquant de gingembre et thé blanc sur une base d'Ambre Gris luxueuse et organique.", tete: "Sel Marin, Gingembre Frais", coeur: "Thé Blanc, Poivre Blanc", fond: "Ambre Gris, Bois de Cachemire" },
+            { id: 4, genre: 'homme', nom: "Ozone Noir", image: "https://i.postimg.cc/bNDTjnSp/b4e274fb-85ec-406f-b230-945da1bd493e-(1).jpg", histoire: "Sophistication nocturne urbaine. Contraste entre la fraîcheur métallique de l'ozone et la profondeur terreuse du vétiver de Java et du cuir noir.", tete: "Poivre Rose, Pamplemousse Rose", coeur: "Iris, Sauge Sclarrée, Genièvre", fond: "Vétiver de Java, Cuir Noir, Encens" },
+            { id: 5, genre: 'homme', nom: "Ambre Nocturne", image: "https://i.postimg.cc/R0zGd0F4/4d6dd0d0-7a13-44b9-a0fd-c1037305d183.jpg", histoire: "Magnétique et charismatique. Un accord rhum audacieux adouci par la praline, sur un fond de tabac blond et bois de santal.", tete: "Rhum Vieux, Bergamote", coeur: "Praline, Lavande, Cannelle", fond: "Tabac Blond, Vanille, Santal" }
+        ];
+
+        let cart = []; let selectedSize = 50; let activeP = null; let lastSection = 'home';
+
+        function showSection(id) {
+            if (id !== 'detail' && id !== 'panier') lastSection = id;
+            ['home', 'section-homme', 'section-femme', 'section-panier', 'section-detail'].forEach(s => {
+                const el = document.getElementById(s); if (el) el.classList.add('hidden-section');
+            });
+            let target = (id === 'panier' ? 'section-panier' : id === 'homme' ? 'section-homme' : id === 'femme' ? 'section-femme' : id === 'detail' ? 'section-detail' : 'home');
+            document.getElementById(target).classList.remove('hidden-section'); window.scrollTo(0,0);
+        }
+
+        function goBack() { showSection(lastSection); }
+
+        function selectSize(size) {
+            selectedSize = size;
+            document.getElementById('btn-50ml').classList.toggle('active', size === 50);
+            document.getElementById('btn-100ml').classList.toggle('active', size === 100);
+            document.getElementById('detail-price').innerText = size === 50 ? "50" : "80";
+        }
+
+        function openDetail(id) {
+            activeP = perfumes.find(item => item.id === id);
+            document.getElementById('detail-img').src = activeP.image;
+            document.getElementById('detail-title').innerText = activeP.nom;
+            document.getElementById('detail-story').innerText = activeP.histoire;
+            document.getElementById('note-tete').innerText = activeP.tete;
+            document.getElementById('note-coeur').innerText = activeP.coeur;
+            document.getElementById('note-fond').innerText = activeP.fond;
+            selectSize(50); showSection('detail');
+            document.getElementById('add-to-cart-detail').onclick = function() {
+                const price = selectedSize === 50 ? 50 : 80;
+                const existing = cart.find(i => i.id === activeP.id && i.size === selectedSize);
+                if(existing) existing.qty++; else cart.push({ ...activeP, size: selectedSize, price: price, qty: 1 });
+                updateCartUI();
+                const btn = this; btn.innerText = "AJOUTÉ ✓"; btn.style.backgroundColor = "white";
+                setTimeout(() => { btn.innerText = "AJOUTER AU PANIER"; btn.style.backgroundColor = ""; }, 1000);
+            };
+        }
+
+        function changeQty(index, delta) { if(cart[index].qty + delta > 0) { cart[index].qty += delta; updateCartUI(); } }
+        function removeItem(index) { cart.splice(index, 1); updateCartUI(); }
+
+        function updateCartUI() {
+            const list = document.getElementById('cart-items-list');
+            const orderBtn = document.getElementById('order-btn');
+            let total = 0; let summary = ""; let totalQty = 0;
+            list.innerHTML = '';
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.qty; total += itemTotal; totalQty += item.qty;
+                summary += `${item.nom} (${item.size}ml) x${item.qty} | `;
+                list.innerHTML += `
+                    <div class="flex items-center justify-between border-b border-zinc-900 pb-10">
+                        <div class="flex items-center gap-6"><img src="${item.image}" class="w-16 h-16 object-cover border border-zinc-800">
+                        <div><p class="font-bold brand-font text-xs gold-text uppercase">${item.nom}</p><p class="text-[9px] text-zinc-500 mt-1">${item.size}ML — ${item.price} DT</p><button onclick="removeItem(${index})" class="delete-btn">Supprimer</button></div></div>
+                        <div class="flex flex-col items-end gap-3"><div class="qty-controls"><button onclick="changeQty(${index}, -1)" class="qty-btn">-</button><span class="w-10 text-center text-xs font-bold">${item.qty}</span><button onclick="changeQty(${index}, 1)" class="qty-btn">+</button></div><p class="gold-text font-bold text-sm">${itemTotal} DT</p></div>
+                    </div>`;
+            });
+            document.getElementById('cart-count-nav').innerText = totalQty;
+            document.getElementById('cart-count-float').innerText = totalQty;
+            document.getElementById('empty-cart-msg').style.display = cart.length === 0 ? 'block' : 'none';
+            orderBtn.disabled = cart.length === 0;
+            document.getElementById('subtotal').innerText = total + " DT";
+            document.getElementById('final-total').innerText = cart.length > 0 ? (total + 8) + " DT" : "0 DT";
+            document.getElementById('form-cart-details').value = summary;
+            document.getElementById('form-total-price').value = cart.length > 0 ? (total + 8) + " DT" : "0";
+        }
+
+        function init() {
+            const gH = document.getElementById('grid-homme'); const gF = document.getElementById('grid-femme');
+            perfumes.forEach(p => {
+                const html = `<div class="perfume-card p-1" onclick="openDetail(${p.id})"><div class="overflow-hidden bg-black"><img src="${p.image}" class="h-[450px] w-full object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-700"></div><div class="p-8 text-center"><h3 class="text-lg gold-text mb-3 brand-font uppercase tracking-widest">${p.nom}</h3><button class="text-[9px] uppercase tracking-[0.4em] text-zinc-500 hover:text-white transition">Découvrir l'essence</button></div></div>`;
+                if(p.genre === 'homme') gH.innerHTML += html; else gF.innerHTML += html;
+            });
+        }
+        init();
+    </script>
+</body>
+</html>
